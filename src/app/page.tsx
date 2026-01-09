@@ -1,11 +1,11 @@
 import React from 'react'
-import { cn } from '@/lib/utils'
-import { Button } from '@/components/ui/button'
+import prisma from '@/lib/db'
 
-const Page = () => {
+const Page = async () => {
+  const users = await prisma.user.findMany()
   return (
-    <div className={cn('text-red-500 font-extrabold')}>
-      <Button className='min-h-screen min-w-screen flex items-center justify-center'>Click Me</Button>
+    <div className='min-h-screen min-w-screen flex items-center justify-center'>
+      {JSON.stringify(users)}
     </div>
   )
 }
